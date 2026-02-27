@@ -1,0 +1,35 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE"
+  },
+  "deploy": {
+    "startCommand": "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 30,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 3
+  },
+  "services": [
+    {
+      "name": "jarvis-api",
+      "source": {
+        "type": "local",
+        "path": "apps/api"
+      },
+      "variables": {
+        "PORT": "8000"
+      }
+    },
+    {
+      "name": "jarvis-web",
+      "source": {
+        "type": "local",
+        "path": "apps/web"
+      },
+      "variables": {
+        "PORT": "3000"
+      }
+    }
+  ]
+}

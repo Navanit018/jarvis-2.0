@@ -1,0 +1,97 @@
+{
+  "tools": [
+    {
+      "name": "create_note",
+      "description": "Create a new note",
+      "parameters": {
+        "title": {"type": "string", "description": "Note title"},
+        "content": {"type": "string", "description": "Note content"}
+      },
+      "required": ["title", "content"]
+    },
+    {
+      "name": "list_notes",
+      "description": "List all notes for the current user",
+      "parameters": {},
+      "required": []
+    },
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID",
+      "parameters": {
+        "note_id": {"type": "integer", "description": "ID of the note to delete"}
+      },
+      "required": ["note_id"]
+    },
+    {
+      "name": "create_reminder",
+      "description": "Create a new reminder",
+      "parameters": {
+        "message": {"type": "string", "description": "Reminder message"},
+        "due_at": {"type": "string", "description": "ISO 8601 datetime when to remind (optional)"}
+      },
+      "required": ["message"]
+    },
+    {
+      "name": "list_reminders",
+      "description": "List all reminders for the current user",
+      "parameters": {},
+      "required": []
+    },
+    {
+      "name": "delete_reminder",
+      "description": "Delete a reminder by ID",
+      "parameters": {
+        "reminder_id": {"type": "integer", "description": "ID of the reminder to delete"}
+      },
+      "required": ["reminder_id"]
+    },
+    {
+      "name": "add_todo",
+      "description": "Add a new todo item",
+      "parameters": {
+        "task": {"type": "string", "description": "Task description"},
+        "priority": {"type": "string", "description": "Priority: low, medium, high", "default": "medium"}
+      },
+      "required": ["task"]
+    },
+    {
+      "name": "list_todos",
+      "description": "List all todos for the current user",
+      "parameters": {},
+      "required": []
+    },
+    {
+      "name": "complete_todo",
+      "description": "Mark a todo as complete",
+      "parameters": {
+        "todo_id": {"type": "integer", "description": "ID of the todo to complete"}
+      },
+      "required": ["todo_id"]
+    },
+    {
+      "name": "delete_todo",
+      "description": "Delete a todo by ID",
+      "parameters": {
+        "todo_id": {"type": "integer", "description": "ID of the todo to delete"}
+      },
+      "required": ["todo_id"]
+    },
+    {
+      "name": "calculate",
+      "description": "Perform a mathematical calculation safely using AST evaluation",
+      "parameters": {
+        "expression": {"type": "string", "description": "Mathematical expression to evaluate"}
+      },
+      "required": ["expression"]
+    },
+    {
+      "name": "web_search",
+      "description": "Search the web for information",
+      "parameters": {
+        "query": {"type": "string", "description": "Search query"}
+      },
+      "required": ["query"]
+    }
+  ]
+}
