@@ -1,0 +1,27 @@
+{
+  "en": {
+    "name": "English",
+    "native": "English",
+    "bcp47": "en-US"
+  },
+  "ne": {
+    "name": "Nepali",
+    "native": "नेपाली",
+    "bcp47": "ne-NP"
+  },
+  "hi": {
+    "name": "Hindi",
+    "native": "हिन्दी",
+    "bcp47": "hi-IN"
+  },
+  "bn": {
+    "name": "Bengali",
+    "native": "বাংলা",
+    "bcp47": "bn-BD"
+  },
+  "es": {
+    "name": "Spanish",
+    "native": "Español",
+    "bcp47": "es-ES"
+  }
+}
