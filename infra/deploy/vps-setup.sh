@@ -2,9 +2,10 @@
 set -euo pipefail
 
 DOMAIN="${1:-yourdomain.com}"
+EMAIL="${2:-admin@${DOMAIN}}"
 APP_DIR="/opt/jarvis"
 
-echo "🚀 Setting up JARVIS 2.0 on VPS for domain: $DOMAIN"
+echo "🚀 Setting up JARVIS 2.0 on VPS for domain: $DOMAIN (email: $EMAIL)"
 
 # Update system
 apt-get update -y
@@ -90,7 +91,7 @@ nginx -t && systemctl reload nginx
 
 # Obtain SSL certificate
 echo "🔐 Obtaining SSL certificate for $DOMAIN..."
-certbot --nginx -d "$DOMAIN" -d "www.$DOMAIN" --non-interactive --agree-tos --email "admin@$DOMAIN" || {
+certbot --nginx -d "$DOMAIN" -d "www.$DOMAIN" --non-interactive --agree-tos --email "$EMAIL" || {
     echo "⚠️  SSL cert failed. Continuing without HTTPS..."
 }
 

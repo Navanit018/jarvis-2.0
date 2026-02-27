@@ -109,7 +109,7 @@ export function useSpeechRecognition({
       stop();
       if (continuous) start();
     }
-  }, [language]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [language, isListening, continuous, stop, start]);
 
   return { isListening, isSupported, start, stop, interimTranscript };
 }
